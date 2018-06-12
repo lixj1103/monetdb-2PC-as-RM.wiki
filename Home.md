@@ -4,7 +4,7 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 
 1、命令解析交互层（dtm）
 总入口函数 performMonetdbDtxProtocolCommand
-   共13个command，15个接口
+   共 17个command，15个接口
 
    DTX_PROTOCOL_COMMAND_STAY_AT_OR_BECOME_IMPLIED_WRITER
    DTX_PROTOCOL_COMMAND_ABORT_NO_PREPARED
@@ -19,7 +19,12 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_BEGIN_INTERNAL
    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_ROLLBACK_INTERNAL
    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_RELEASE_INTERNAL
-  
+   //these four string cmd
+   BEGIN
+   SAVEPOINT
+   ROLLBACK TO
+   RELEASE SAVEPOINT
+
    monetdbAbortOutOfAnyTransaction
    performMonetdbDtxProtocolPrepare
    performMonetdbDtxProtocolAbortPrepared
@@ -37,14 +42,25 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    setupMonetdbQEDtxContext   //同步上下文信息
    doQEDistributedSetAutoCommit  //设置自动提交
 
-2、mvc层
+2、mvc层－－连接代理层
+   Monetdb用于处理连接的层，每个数据库连接对应一个mvc实例，包括session、缓存的sql信息等，此处只说事务相关的
    
  
-3、sql_trans层
+3、sql_trans层－－事务执行层
+   
 
 4、日志层
 
 
+两阶段自动化测试
+#define CRASH_BEFORE_PREPARED 1
+#define CRASH_AFTER_PREPARED  2
+#define CRASH_BEFORE_COMMIT_PREPARED 3
+#define CRASH_AFTER_COMMIT_PREPARED 4
+#define HANG_BEFORE_PREPARED 5
+#define HANG_AFTER_PREPARED  6
+#define HANG_BEFORE_COMMIT_PREPARED 7
+#define HANG_AFTER_COMMIT_PREPARED 8
 
 
 只是把2PC改造的主体文件上传了，其他的细节改造未上传。
