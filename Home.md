@@ -58,10 +58,9 @@ typedef struct sql_trans {
 	int schema_number;	/* schema timestamp */
 	int schema_updates;	/* set on schema changes */
 	int status;		/* status of the last query */
-
 	char *gtid; /* global trans id; lixj add for distributed transation 20160824*/
 	int trans_state; /*transaction state; lixj add for distributed transation 20160824*/
-  int tbase_id_indx[TRANS_TABLE_COUNT];
+        int tbase_id_indx[TRANS_TABLE_COUNT];
 	list *dropped;  	/* protection against recursive cascade action*/
 
 	changeset schemas;
