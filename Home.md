@@ -3,7 +3,7 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 四层分别为：
 
 1、命令解析交互层（dtm）
-总入口函数 performMonetdbDtxProtocolCommand,共 17个command，15个接口
+总入口函数 performMonetdbDtxProtocolCommand,共 17个command，15个接口，交互层的函数调用mvc层的函数实现事务的执行
 
 17 cmd:
 *    DTX_PROTOCOL_COMMAND_STAY_AT_OR_BECOME_IMPLIED_WRITER
@@ -58,9 +58,11 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 *  mvc_retry_abort_prepare
 *  mvc_gp_max_distributed_xid
 *  mvc_pg_prepared_xact
- 
-3、sql_trans层－－事务执行层
 
+mvc层调用sql_trans层的函数 
+
+3、sql_trans层－－事务执行层
+是真正的底层事务执行操作
  1)完善事务的生命周期
 struct sql_trans 增加int trans_state;
 trans_state的取值：
@@ -85,6 +87,7 @@ trans_state的取值：
 
 
 4、日志层
+持久化事务的操作
 logger_format增加三个状态
 * #define LOG_START	1
 * #define LOG_END		2
