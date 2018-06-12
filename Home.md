@@ -86,6 +86,7 @@ logger_format增加三个状态
 * #define LOG_PREPARE     11
 * #define LOG_PRE_ABORT   12
 * #define LOG_PRE_COMMIT  13
+实现两阶段日志函数log_prepare、log_abort、log_commit、log_retry_end
 functions:
 * log_tstart
 * log_abort
