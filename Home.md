@@ -3,28 +3,28 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 四层分别为：
 
 1、命令解析交互层（dtm）
-总入口函数 performMonetdbDtxProtocolCommand
-   共 17个command，15个接口
+总入口函数 performMonetdbDtxProtocolCommand,共 17个command，15个接口
+17 cmd:
+*    DTX_PROTOCOL_COMMAND_STAY_AT_OR_BECOME_IMPLIED_WRITER
+*    DTX_PROTOCOL_COMMAND_ABORT_NO_PREPARED
+*    DTX_PROTOCOL_COMMAND_PREPARE
+*    DTX_PROTOCOL_COMMAND_ABORT_SOME_PREPARED
+*    DTX_PROTOCOL_COMMAND_COMMIT_PREPARED
+*    DTX_PROTOCOL_COMMAND_ABORT_PREPARED
+*    DTX_PROTOCOL_COMMAND_RETRY_COMMIT_PREPARED
+*    DTX_PROTOCOL_COMMAND_RETRY_ABORT_PREPARED
+*    DTX_PROTOCOL_COMMAND_RECOVERY_COMMIT_PREPARED
+*    DTX_PROTOCOL_COMMAND_RECOVERY_ABORT_PREPARED
+*    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_BEGIN_INTERNAL
+*    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_ROLLBACK_INTERNAL
+*    DTX_PROTOCOL_COMMAND_SUBTRANSACTION_RELEASE_INTERNAL
 
-   DTX_PROTOCOL_COMMAND_STAY_AT_OR_BECOME_IMPLIED_WRITER
-   DTX_PROTOCOL_COMMAND_ABORT_NO_PREPARED
-   DTX_PROTOCOL_COMMAND_PREPARE
-   DTX_PROTOCOL_COMMAND_ABORT_SOME_PREPARED
-   DTX_PROTOCOL_COMMAND_COMMIT_PREPARED
-   DTX_PROTOCOL_COMMAND_ABORT_PREPARED
-   DTX_PROTOCOL_COMMAND_RETRY_COMMIT_PREPARED
-   DTX_PROTOCOL_COMMAND_RETRY_ABORT_PREPARED
-   DTX_PROTOCOL_COMMAND_RECOVERY_COMMIT_PREPARED
-   DTX_PROTOCOL_COMMAND_RECOVERY_ABORT_PREPARED
-   DTX_PROTOCOL_COMMAND_SUBTRANSACTION_BEGIN_INTERNAL
-   DTX_PROTOCOL_COMMAND_SUBTRANSACTION_ROLLBACK_INTERNAL
-   DTX_PROTOCOL_COMMAND_SUBTRANSACTION_RELEASE_INTERNAL
+*    BEGIN
+*    SAVEPOINT
+*    ROLLBACK TO 
+*    RELEASE SAVEPOINT
 
-   BEGIN
-   SAVEPOINT
-   ROLLBACK TO 
-   RELEASE SAVEPOINT
-
+15 functions:
 *    monetdbAbortOutOfAnyTransaction
 *    performMonetdbDtxProtocolPrepare
 *    performMonetdbDtxProtocolAbortPrepared
@@ -80,50 +80,50 @@ trans_state的取值：
 * #define  TRANS_END      5
 
  2）functions：
- sql_trans_commit
- sql_trans_prepare
- sql_trans_commit_prepare
- sql_trans_recovery_commit_prepare
- sql_trans_retry_commit_prepare
- sql_trans_abort_prepare
- sql_trans_recovery_abort_prepare
- sql_trans_retry_abort_prepare  
- sql_trans_begin
- sql_trans_end
+*  sql_trans_commit
+*  sql_trans_prepare
+*  sql_trans_commit_prepare
+*  sql_trans_recovery_commit_prepare
+*  sql_trans_retry_commit_prepare
+*  sql_trans_abort_prepare
+*  sql_trans_recovery_abort_prepare
+*  sql_trans_retry_abort_prepare  
+*  sql_trans_begin
+*  sql_trans_end
 
 
 4、日志层
 logger_format增加三个状态
-#define LOG_START	1
-#define LOG_END		2
-#define LOG_INSERT	3
-#define LOG_UPDATE	5
-#define LOG_CREATE	6
-#define LOG_DESTROY	7
-#define LOG_USE		8
-#define LOG_CLEAR	9
-#define LOG_SEQ		10
-/* add log state ; add for distributed transation*/
-#define LOG_PREPARE     11
-#define LOG_PRE_ABORT   12
-#define LOG_PRE_COMMIT  13
-log_tstart
-log_abort
-log_commit
-log_delta
-log_prepare
-log_retry_end
-log_restart
+* #define LOG_START	1
+* #define LOG_END		2
+* #define LOG_INSERT	3
+* #define LOG_UPDATE	5
+* #define LOG_CREATE	6
+* #define LOG_DESTROY	7
+* #define LOG_USE		8
+* #define LOG_CLEAR	9
+* #define LOG_SEQ		10
+* #define LOG_PREPARE     11
+* #define LOG_PRE_ABORT   12
+* #define LOG_PRE_COMMIT  13
+functions:
+* log_tstart
+* log_abort
+* log_commit
+* log_delta
+* log_prepare
+* log_retry_end
+* log_restart
 
 两阶段自动化测试
-#define CRASH_BEFORE_PREPARED 1
-#define CRASH_AFTER_PREPARED  2
-#define CRASH_BEFORE_COMMIT_PREPARED 3
-#define CRASH_AFTER_COMMIT_PREPARED 4
-#define HANG_BEFORE_PREPARED 5
-#define HANG_AFTER_PREPARED  6
-#define HANG_BEFORE_COMMIT_PREPARED 7
-#define HANG_AFTER_COMMIT_PREPARED 8
+* #define CRASH_BEFORE_PREPARED 1
+* #define CRASH_AFTER_PREPARED  2
+* #define CRASH_BEFORE_COMMIT_PREPARED 3
+* #define CRASH_AFTER_COMMIT_PREPARED 4
+* #define HANG_BEFORE_PREPARED 5
+* #define HANG_AFTER_PREPARED  6
+* #define HANG_BEFORE_COMMIT_PREPARED 7
+* #define HANG_AFTER_COMMIT_PREPARED 8
 
 
 只是把2PC改造的主体文件上传了，其他的细节改造未上传。
