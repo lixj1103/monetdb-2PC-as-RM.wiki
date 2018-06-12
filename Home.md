@@ -44,8 +44,20 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 *    doQEDistributedSetAutoCommit  //设置自动提交
 
 2、mvc层－－连接代理层
-   Monetdb用于处理连接的层，每个数据库连接对应一个mvc实例，包括session、缓存的sql信息等，此处只说事务相关的
-   
+   Monetdb用于处理连接的层，每个数据库连接对应一个mvc实例，包括session、缓存的sql信息等，此处只说事务相关的，以下函数需要实现：
+*  mvc_trans
+*  mvc_commit
+*  mvc_prepare
+*  mvc_commit_prepare
+*  mvc_abort_prepare
+*  mvc_rollback
+*  mvc_release
+*  mvc_recovery_commit_prepare
+*  mvc_recovery_abort_prepare
+*  mvc_retry_commit_prepare
+*  mvc_retry_abort_prepare
+*  mvc_gp_max_distributed_xid
+*  mvc_pg_prepared_xact
  
 3、sql_trans层－－事务执行层
 
