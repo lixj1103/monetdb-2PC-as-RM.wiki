@@ -48,28 +48,8 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
  
 3、sql_trans层－－事务执行层
  1）struct
- 
-typedef struct sql_trans {
-	char *name;
-	int stime;		
-	int wstime;	
-	int rtime;
-	int wtime;
-	int schema_number;	/* schema timestamp */
-	int schema_updates;	/* set on schema changes */
-	int status;		/* status of the last query */
-	char *gtid; /* global trans id; lixj add for distributed transation 20160824*/
-	int trans_state; /*transaction state; lixj add for distributed transation 20160824*/
-        int tbase_id_indx[TRANS_TABLE_COUNT];
-	list *dropped;  	/* protection against recursive cascade action*/
-
-	changeset schemas;
-
-	sql_allocator *sa;	/* transaction allocator */
-
-	struct sql_trans *parent;	/* multilevel transaction support */
-	backend_stack stk;		
-} sql_trans;
+ struct sql_trans int trans_state; /*transaction state; lixj add for distributed transation 20160824*/
+        
 
 trans_state的取值：
 * #define  TRANS_DEFAULT  0
