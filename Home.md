@@ -25,22 +25,22 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    ROLLBACK TO 
    RELEASE SAVEPOINT
 
-   monetdbAbortOutOfAnyTransaction
-   performMonetdbDtxProtocolPrepare
-   performMonetdbDtxProtocolAbortPrepared
-   performMonetdbDtxProtocolCommitPrepared
-   performMonetdbDtxProtocolRetryCommitPrepared
-   performMonetdbDtxProtocolRetryAbortPrepared
-   performMonetdbDtxProtocolRecoveryCommitPrepared
-   performMonetdbDtxProtocolRecoveryAbortPrepared 
-   doQEDistributedExplicitBegin  
-   doQEDistributedSavepoint  
-   doQEDistributedRollback    
-   doQEDistributedRelease      
-   doQEDistributedCheckpoint
+*    monetdbAbortOutOfAnyTransaction
+*    performMonetdbDtxProtocolPrepare
+*    performMonetdbDtxProtocolAbortPrepared
+*    performMonetdbDtxProtocolCommitPrepared
+*    performMonetdbDtxProtocolRetryCommitPrepared
+*    performMonetdbDtxProtocolRetryAbortPrepared
+*    performMonetdbDtxProtocolRecoveryCommitPrepared
+*    performMonetdbDtxProtocolRecoveryAbortPrepared 
+*    doQEDistributedExplicitBegin  
+*    doQEDistributedSavepoint  
+*    doQEDistributedRollback    
+*    doQEDistributedRelease      
+*    doQEDistributedCheckpoint
 
-   setupMonetdbQEDtxContext   //同步上下文信息
-   doQEDistributedSetAutoCommit  //设置自动提交
+*    setupMonetdbQEDtxContext   //同步上下文信息
+*    doQEDistributedSetAutoCommit  //设置自动提交
 
 2、mvc层－－连接代理层
    Monetdb用于处理连接的层，每个数据库连接对应一个mvc实例，包括session、缓存的sql信息等，此处只说事务相关的
@@ -51,8 +51,8 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
  
 typedef struct sql_trans {
 	char *name;
-	int stime;		/* read transaction time stamp */
-	int wstime;		/* write transaction time stamp */
+	int stime;		
+	int wstime;	
 	int rtime;
 	int wtime;
 	int schema_number;	/* schema timestamp */
@@ -72,12 +72,12 @@ typedef struct sql_trans {
 } sql_trans;
 
 trans_state的取值：
-#define  TRANS_DEFAULT  0
-#define  TRANS_START  1
-#define  TRANS_PREPARED 2 
-#define  TRANS_COMMITED 3
-#define  TRANS_ABORT 4
-#define  TRANS_END      5
+* #define  TRANS_DEFAULT  0
+* #define  TRANS_START  1
+* #define  TRANS_PREPARED 2 
+* #define  TRANS_COMMITED 3
+* #define  TRANS_ABORT 4
+* #define  TRANS_END      5
 
  2）functions：
  sql_trans_commit
