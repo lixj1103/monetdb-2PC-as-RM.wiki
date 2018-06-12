@@ -22,7 +22,7 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    //these four string cmd
    BEGIN
    SAVEPOINT
-   ROLLBACK TO
+   ROLLBACK TO 
    RELEASE SAVEPOINT
 
    monetdbAbortOutOfAnyTransaction
@@ -47,10 +47,74 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    
  
 3、sql_trans层－－事务执行层
-   
+ 1）struct
+ 
+typedef struct sql_trans {
+	char *name;
+	int stime;		/* read transaction time stamp */
+	int wstime;		/* write transaction time stamp */
+	int rtime;
+	int wtime;
+	int schema_number;	/* schema timestamp */
+	int schema_updates;	/* set on schema changes */
+	int status;		/* status of the last query */
+
+	char *gtid; /* global trans id; lixj add for distributed transation 20160824*/
+	int trans_state; /*transaction state; lixj add for distributed transation 20160824*/
+  int tbase_id_indx[TRANS_TABLE_COUNT];
+	list *dropped;  	/* protection against recursive cascade action*/
+
+	changeset schemas;
+
+	sql_allocator *sa;	/* transaction allocator */
+
+	struct sql_trans *parent;	/* multilevel transaction support */
+	backend_stack stk;		
+} sql_trans;
+
+trans_state的取值：
+#define  TRANS_DEFAULT  0
+#define  TRANS_START  1
+#define  TRANS_PREPARED 2 
+#define  TRANS_COMMITED 3
+#define  TRANS_ABORT 4
+#define  TRANS_END      5
+
+ 2）functions：
+ sql_trans_commit
+ sql_trans_prepare
+ sql_trans_commit_prepare
+ sql_trans_recovery_commit_prepare
+ sql_trans_retry_commit_prepare
+ sql_trans_abort_prepare
+ sql_trans_recovery_abort_prepare
+ sql_trans_retry_abort_prepare  
+ sql_trans_begin
+ sql_trans_end
+
 
 4、日志层
-
+logger_format增加三个状态
+#define LOG_START	1
+#define LOG_END		2
+#define LOG_INSERT	3
+#define LOG_UPDATE	5
+#define LOG_CREATE	6
+#define LOG_DESTROY	7
+#define LOG_USE		8
+#define LOG_CLEAR	9
+#define LOG_SEQ		10
+/* add log state ; add for distributed transation*/
+#define LOG_PREPARE     11
+#define LOG_PRE_ABORT   12
+#define LOG_PRE_COMMIT  13
+log_tstart
+log_abort
+log_commit
+log_delta
+log_prepare
+log_retry_end
+log_restart
 
 两阶段自动化测试
 #define CRASH_BEFORE_PREPARED 1
