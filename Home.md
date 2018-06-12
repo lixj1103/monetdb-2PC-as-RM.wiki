@@ -86,7 +86,9 @@ logger_format增加三个状态
 * #define LOG_PREPARE     11
 * #define LOG_PRE_ABORT   12
 * #define LOG_PRE_COMMIT  13
+
 实现两阶段日志函数log_prepare、log_abort、log_commit、log_retry_end
+
 functions:
 * log_tstart
 * log_abort
@@ -96,7 +98,7 @@ functions:
 * log_retry_end
 * log_restart
 
-两阶段自动化测试
+两阶段自动化测试的故障点定义：
 * #define CRASH_BEFORE_PREPARED 1
 * #define CRASH_AFTER_PREPARED  2
 * #define CRASH_BEFORE_COMMIT_PREPARED 3
@@ -107,4 +109,4 @@ functions:
 * #define HANG_AFTER_COMMIT_PREPARED 8
 
 
-只是把2PC改造的主体文件上传了，其他的细节改造未上传。
+2PC改造的主体文件都上传了，可能也有涉及到的其他文件未上传。
