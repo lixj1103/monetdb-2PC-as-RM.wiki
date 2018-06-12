@@ -4,6 +4,7 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
 
 1、命令解析交互层（dtm）
 总入口函数 performMonetdbDtxProtocolCommand,共 17个command，15个接口
+
 17 cmd:
 *    DTX_PROTOCOL_COMMAND_STAY_AT_OR_BECOME_IMPLIED_WRITER
 *    DTX_PROTOCOL_COMMAND_ABORT_NO_PREPARED
@@ -47,10 +48,9 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    
  
 3、sql_trans层－－事务执行层
- 1）struct
- struct sql_trans int trans_state; /*transaction state; lixj add for distributed transation 20160824*/
-        
 
+ 1)完善事务的生命周期
+struct sql_trans 增加int trans_state;
 trans_state的取值：
 * #define  TRANS_DEFAULT  0
 * #define  TRANS_START  1
