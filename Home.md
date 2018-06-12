@@ -32,7 +32,7 @@ Monetdb的2PC的改造是参考greenplum的segment Postgres，结合monetdb本�
    performMonetdbDtxProtocolRetryCommitPrepared
    performMonetdbDtxProtocolRetryAbortPrepared
    performMonetdbDtxProtocolRecoveryCommitPrepared
-   performMonetdbDtxProtocolRecoveryAbortPrepared
+   performMonetdbDtxProtocolRecoveryAbortPrepared 
    doQEDistributedExplicitBegin  //ExplicitBegin
    doQEDistributedSavepoint   // Savepoint
    doQEDistributedRollback    // Rollback to Savepoint 
